@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Nome Inteligente</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #8A00C4, #D796F2);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 28px;
+      border-radius: 14px;
+      width: 330px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      text-align: center;
+      backdrop-filter: blur(6px);
+      border: 10px solid #8AC850;
+      padding: 60px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 25px;
+      font-weight: 700;
+      color: #333;
+      padding: 20px;
+      text-transform: uppercase;
+      
+    }
+
+    button {
+      background: #4a4aff;
+      border: none;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.2s;
+      padding: 30px;
+    }
+
+    button:hover {
+      background: #3737d6;
+      transform: scale(1.03);
+      
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #222;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      padding:  12px 0;
+      text-align: center;
+      border: none;
+
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Gerar Nome Inteligente</h2>
+  <input type="text" placeholder="Digite  o tipo de nome que voçê quer gerar" class="input">
+  <button onclick="gerarNome()">Gerar Nome</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  
+  let alegre = [
+    "alegrinho", "sorridente", "jovial", "brincalhão", "divertido", "animado", "radiante", "vibrante", "exuberante", "contente"
+  ];
+  let triste = [
+    "melancólico", "sombrio", "abatido", "desolado", "deprimido", "tristonho", "lúgubre", "desanimado", "infeliz", "choroso"
+  ];
+  let feroz = [
+    "selvagem", "bravo", "indomável", "agressivo", "feroz", "implacável", "tempestuoso", "violento", "impetuoso", "ardente"
+  ];
+  let calmo = [
+    "sereno", "tranquilo", "pacífico", "plácido", "relaxado", "silencioso", "suave", "manso", "quieto", "harmonioso"
+  ];
+  let serreno = [
+    "montanhoso", "elevado", "rochosos", "altaneiro", "imponente", "grandioso", "pico", "cume", "encosta", "vale"
+  ];
+  let aquatico = [
+    "marinho", "oceânico", "subaquático", "fluido", "líquido", "aéreo", "navegante", "nadador", "anfíbio", "marítimo"
+  ];
+  let espacial = [
+    "galáctico", "interstelar", "cosmológico", "astronômico", "celestial", "orbital", "lunar", "solar", "estelar", "planetário"
+  ];
+  let tecnologico = [
+    "cibernético", "digital", "virtual", "automatizado", "robótico", "eletrônico", "computacional", "informático", "futurista", "inovador"
+  ];
+  let misterioso = [
+    "enigmático", "oculto", "secreto", "arcano", "esotérico", "críptico", "insólito", "fantasmagórico", "sobrenatural", "inexplicável"
+  ];
+  
+  function gerarNome() {
+  let input = document.querySelector('input').value;
+  if (input === "alegre") {
+    gerarAlegre();
+  } else if (input === "triste") {
+    gerarTriste();
+  } else if (input === "feroz") {
+    gerarFeroz();
+  } else if (input === "aquatico") {
+    gerarAquatico();
+  } else if (input === "calmo") {
+    gerarCalmo();
+  } else if (input === "serreno") {
+    gerarSerreno();
+  } else if (input === "espacial") {
+    gerarEspacial();
+  } else if (input === "tecnologico") {
+    gerarTecnologico();
+  } else if (input === "misterioso") {
+    gerarMisterioso();
+  } else {
+    const result = document.getElementById("result");
+    result.innerHTML = "Tipo de nome inválido. Tente novamente.";
+  }
+}
+  function gerarAlegre() {
+    const nome = alegre[Math.floor(Math.random() * alegre.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarTriste() {
+    const nome = triste[Math.floor(Math.random() * triste.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarFeroz() {
+    const nome = feroz[Math.floor(Math.random() * feroz.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarCalmo() {
+    const nome = calmo[Math.floor(Math.random() * calmo.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarSerreno() {
+    const nome = serreno[Math.floor(Math.random() * serreno.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarAquatico() {
+    const nome = aquatico[Math.floor(Math.random() * aquatico.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarEspacial() {
+    const nome = espacial[Math.floor(Math.random() * espacial.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarTecnologico() {
+    const nome = tecnologico[Math.floor(Math.random() * tecnologico.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+  function gerarMisterioso() {
+    const nome = misterioso[Math.floor(Math.random() * misterioso.length)];
+    document.getElementById("result").innerHTML = nome;
+  }
+</script>
+
+</body>
+</html>
